@@ -8,6 +8,8 @@ Un kit ouvert pour construire, avec l'IA de votre choix, un outil de planning en
 
 **Ce n'est pas un SaaS.** Pas de compte, pas d'abonnement, pas de serveur. Vous prenez le dossier, vous l'adaptez à votre service, il est à vous.
 
+**Projet jeune, pas encore éprouvé en service réel.** Lisez les [limites et réticences](#limites-et-réticences) avant de vous en servir.
+
 ## Le principe
 
 > L'IA lit les demandes. Un moteur de calcul place les postes. Le cadre décide.
@@ -84,13 +86,43 @@ python outils/mails.py modeles/mails/05-planning-definitif.md exemples/donnees/s
 
 Le script crée des brouillons `.eml`, un par personne, avec ses postes. Il n'envoie rien : vous relisez et vous envoyez.
 
-## Limites
+## Limites et réticences
 
-- Aide à la décision. Le tableau de service officiel reste celui de l'établissement.
-- Les règles sont une synthèse datée, sans valeur juridique. Votre protocole local prime.
-- Pas de garde de 24 heures, de valorisation des heures supplémentaires, de compte épargne-temps ni de paie.
-- Le moteur cherche un bon planning, il ne prouve pas que c'est le meilleur.
-- Un code reste une donnée personnelle s'il permet de retrouver quelqu'un. Lisez `docs/06-donnees-personnelles.md` avant tout usage réel.
+À lire avant tout usage réel. Nous préférons que vous renonciez à l'outil plutôt que de lui faire trop confiance.
+
+**Ce qui n'est pas prouvé**
+
+- Le kit est jeune. Il a été testé sur un service fictif, pas encore dans un vrai service.
+- La lecture des demandes n'a pas encore été évaluée avec de vraies IA. Une date mal comprise peut fausser tout un trimestre : le cadre relit chaque contrainte.
+- Une grande partie du code et des documents a été écrite avec une IA. Aucun juriste, cadre de santé ou représentant du personnel ne les a encore validés.
+
+**Ce que l'outil ne contrôle pas**
+
+- Le repos de 36 h semaine par semaine, la moyenne de 39 h des cycles irréguliers, la durée annuelle et les pauses
+- Les heures réellement faites : il vérifie le prévu, pas le réalisé
+- Les compétences requises par poste, hors « en intégration »
+- Les gardes de 24 h, les astreintes, la paie, les heures supplémentaires et le compte épargne-temps
+
+« Aucune règle enfreinte » veut dire : parmi les règles contrôlées. Pas : ce planning est légal.
+
+**Le droit et les syndicats**
+
+- Les notes de droit sont une synthèse datée, sans valeur juridique. Certaines décisions sont résumées d'après des commentaires.
+- La limite de 3 postes de 12 h sur 7 jours glissants suit la lecture d'un guide du ministère. Votre protocole local peut compter autrement.
+- Le relevé des positions syndicales est incomplet et parfois ancien. Il n'engage aucune organisation.
+
+**Les réticences que nous partageons**
+
+- **Un outil ne crée pas de postes.** S'il manque des soignants, il le montre. Il ne doit pas servir à rendre le sous-effectif supportable sur le papier.
+- **Les 12 heures ne vont pas de soi.** L'INRS et plusieurs syndicats alertent sur la santé. Ce kit les organise là où elles existent, il ne les recommande pas.
+- **L'équité calculée n'est pas la justice.** Les poids et les priorités sont des choix humains. Ils se discutent avec l'équipe.
+- **Le risque de surveillance est réel.** Compteurs et refus ne doivent servir ni à évaluer, ni à comparer les personnes.
+- **L'habitude endort.** Un planning proposé en deux clics donne envie de ne plus le relire.
+- **Un code n'est pas l'anonymat.** Dans une petite équipe, tout le monde reconnaît tout le monde.
+
+**N'utilisez pas ce kit** pour imposer un planning sans discussion, pour justifier un refus par « c'est l'ordinateur », ou avec une IA que votre établissement n'a pas autorisée.
+
+Le tableau de service officiel reste celui de l'établissement. Avant de commencer : [`docs/06-donnees-personnelles.md`](docs/06-donnees-personnelles.md) et [`docs/droit/`](docs/droit/README.md).
 
 ## Contribuer
 
@@ -107,6 +139,8 @@ Licence MIT.
 An open kit to build, with the AI of your choice, a scheduling tool for nurses and midwives working 12-hour shifts in French public hospitals.
 
 **This is not a SaaS.** No account, no subscription, no server. Take the folder, adapt it to your ward, it is yours.
+
+**Young project, not yet proven on a real ward.** Read the [limits and reservations](#limits-and-reservations) before using it.
 
 The app, the documentation and the templates are in French, because the rules they apply are French. The engine and the method can be reused elsewhere: change the rules first.
 
@@ -176,13 +210,43 @@ python outils/excel.py ecrire entree.json resultat.json planning.xlsx
 
 `outils/mails.py` then prepares one `.eml` draft per person, with their shifts. It never sends anything.
 
-## Limits
+## Limits and reservations
 
-- Decision support only. The hospital's official roster remains the reference.
-- The rules are a dated summary with no legal value. Your local agreement takes precedence.
-- No 24-hour shifts, overtime pay, time savings accounts or payroll.
-- The solver looks for a good schedule. It does not prove it is the best one.
-- A code is still personal data if it can lead back to someone. Read `docs/06-donnees-personnelles.md` before any real use.
+Read this before any real use. We would rather you gave up on the tool than trusted it too much.
+
+**What is not proven**
+
+- The kit is young. It has been tested on a fictional ward, not yet on a real one.
+- Reading requests has not yet been evaluated with real AI models. One misread date can spoil a whole quarter, so the manager checks every constraint.
+- Much of the code and documentation was written with an AI. No lawyer, ward manager or staff representative has validated it yet.
+
+**What the tool does not check**
+
+- The 36-hour weekly rest week by week, the 39-hour average of irregular cycles, yearly hours and breaks
+- Hours actually worked: it checks the plan, not what happened
+- Skills required per shift, apart from "in training"
+- 24-hour shifts, on-call duty, payroll, overtime and time savings accounts
+
+"No rule broken" means among the rules checked. It does not mean the schedule is legal.
+
+**Law and unions**
+
+- The legal notes are a dated summary with no legal value. Some rulings are summarised from commentary.
+- The limit of three 12-hour shifts per rolling 7 days follows a ministry guide. Your local agreement may count differently.
+- The survey of union positions is incomplete and sometimes old. It does not commit any organisation.
+
+**Reservations we share**
+
+- **A tool does not create jobs.** If staff are missing, it shows it. It must not be used to make understaffing look bearable on paper.
+- **12-hour shifts are not a given.** The French occupational health institute (INRS) and several unions warn about health effects. This kit organises them where they exist. It does not recommend them.
+- **Calculated fairness is not justice.** Weights and priorities are human choices, to be discussed with the team.
+- **The risk of surveillance is real.** Counters and refusals must not be used to assess or compare people.
+- **Habit dulls attention.** A schedule produced in two clicks makes you want to stop checking.
+- **A code is not anonymity.** In a small team, everyone recognises everyone.
+
+**Do not use this kit** to impose a schedule without discussion, to justify a refusal with "the computer decided", or with an AI your hospital has not approved.
+
+The hospital's official roster remains the reference.
 
 ## Contributing
 
