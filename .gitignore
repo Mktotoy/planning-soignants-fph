@@ -1,0 +1,11 @@
+prive/*
+!prive/LISEZ-MOI.md
+sortie/
+/entree.json
+/resultat.json
+/planning.xlsx
+sauvegarde-planning*.json
+__pycache__/
+node_modules/
+.DS_Store
+~$*

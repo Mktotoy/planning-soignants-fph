@@ -1,0 +1,27 @@
+{
+  "version": "2026-12-25",
+  "avertissement": "Synthèse de travail, sans valeur juridique. Le protocole local et les textes en vigueur priment.",
+  "bloquantes": [
+    {"id": "repos_quotidien", "min_heures": 12, "derogation": "11 h par accord collectif", "source": "Décrets 2002-9 et 2021-1544"},
+    {"id": "duree_7_jours", "max_heures": 48, "fenetre": "7 jours glissants, heures supplémentaires comprises", "source": "Décret 2002-9"},
+    {"id": "amplitude_poste", "max_heures": 12, "condition": "Dérogation du chef d'établissement après avis du CSE. Sans dérogation : 9 h de jour, 10 h de nuit", "source": "Décret 2002-9, art. 7"},
+    {"id": "repos_quinzaine", "min_jours": 4, "condition": "Dont 2 consécutifs, comprenant un dimanche", "source": "Décret 2002-9, art. 6"},
+    {"id": "repos_hebdomadaire", "min_heures": 36, "condition": "Consécutives", "source": "Décret 2002-9", "dans_le_moteur": "Couvert indirectement par la règle de quinzaine, pas contrôlé séparément semaine par semaine"}
+  ],
+  "alertes": [
+    {"id": "semaine_civile", "max_heures": 44, "condition": "Hors heures supplémentaires. 39 h en moyenne si cycle irrégulier", "source": "Décret 2002-9"}
+  ],
+  "affichage": {"tableau_jours_avant": 15, "modification_heures_avant": 48, "exception": "Urgence"},
+  "duree_annuelle_heures": {"repos_fixe": 1607, "repos_variable": 1582, "nuit_exclusive": 1476},
+  "forfait_cadres_jours": 208,
+  "conges_annuels": {"formule": "5 x jours travaillés par semaine", "hors_saison": [{"jours_pris": "3 à 5", "bonus": 1}, {"jours_pris": "6 et plus", "bonus": 2}], "fractionnement": "1 jour si 3 périodes d'au moins 5 jours", "absence_max_jours_calendaires": 31},
+  "choix_du_service": [
+    {"id": "postes_consecutifs", "valeur": 3, "note": "Aucune base légale propre, confort et sécurité"},
+    {"id": "schema_week_end", "valeurs": ["VD", "SD", "VSD", "libre"], "note": "Usage de service, à écrire dans la charte"}
+  ],
+  "sources": [
+    "https://www.justice.fr/fiche/duree-travail-fonction-publique-hospitaliere-fph",
+    "https://www.macsf.fr/exercice-hospitalier-et-salarie/exercer-a-l-hopital/temps-de-travail-et-periodes-de-repos-dans-la-fonction-publique-hospitaliere",
+    "https://jobpublic.fr/blog/conges-et-rtt-dans-la-fonction-publique-hospitaliere"
+  ]
+}

@@ -1,0 +1,831 @@
+{
+ "debut": "2027-02-01",
+ "fin": "2027-04-30",
+ "grille": {
+  "a01": "NNNRRRRCCCCCRRRRRRNNNRRRNRRRRRRRNNNRRJRRRRRRRRJJJRRRNRRRRJJRRJRRRRJJRJNRRJJRRRRJNRNRRJJNR",
+  "a02": "JJRRRJRRJNRRNRNNRJRRRRJRRNRNNRJRRRRRRRRNNNRRJRRRRJRRRJRJNRNRRRRJNRRRNRJJNRRRRJRRRJRJJNRRR",
+  "a03": "RRRRRJRRRRNNRNNRRJRRRNRRRNRNRRRJRRRNRRRRRRRRRJJRJRRRRNNNRRRNRRRCCCCCRRJJRRRJRRJRRRRRRRRJJ",
+  "a04": "NRRRRNRRNNNRRRRRRRNNNRRNRRNRRRNNRRRRRNNRNRRNNNRRRNRRRNRNNNRRRRRNRRRNRNNNRRRRRRRRNNRNNRRRR",
+  "a05": "JRRRJRJJRJRRRRJJRRRJRRRJJRRRRRRRNNNRRRNNRNNRRRRRRRNNRRJRRRRRNNNRRRNNRNRRJJRRRRNNRRJRRJNRN",
+  "a06": "RJJJRRRRRJJRJRRRJRJRJCCCCCRRJJRRRJRRJJRRRRJJRRRJRRRRJJRJRRJRRRRJJJRRRRRRRRJJJRRRJJRJJRRRR",
+  "a07": "RRRRRNRRRRRJRRRRRRJRJRRRRJRJRRJNRRRRNNRRJRRNNRRNRRRNNRRRRRRJJRJRRNNRNRCCCCCRRRJJRRRRRRRRR",
+  "a08": "RRRRNRNNRRRNRNRJJRRRRNRJRRNRJNNRRRRJJRAAJRJJJRRRRNNRRRJRRNNRRJRRRRRJJJRNRRRRRNNRRRJRRRJRR",
+  "a09": "RRRJJRJRRRRJRJRRNNRRRRRRJJRJCCCCCRRRNRRJRJNRRJRRRJJJRRRRJJRRRNRNNNRRRRRRRRNNNRRNRRNRRNNRR",
+  "a10": "RRRNNRNNRRJRNRCCCCCRRJNRRRJRRJRRJRJNRRRRRRRRRNNRNRRJJRNRJRRJRRRRRJJRRRRRNNRNRJRRRNRNRRRJJ",
+  "a11": "RNNNRRRJJRRRRJJRNNRRRJJRRRJRRRRJJRJJRRJRRRRRRRNNNRJRRRRRRRRNNRNRJRRRJRRRJNNRNRRRJRRRNRRNN",
+  "a12": "RRJRRRRRNRRRJRRNRRRJRRNNNRRRNNRRRJRRRRJJRJCCCCCRRRRRRRRRRRRRJRJRRRRRRRRRRRRRJNRRRRRRRRRRR",
+  "b01": "RRNNNRRRRRRJJJCCCCCRRRRNNRRRJJRRNRRJJJRRRRRNRRRJJNRRRRJJRNNRRRRNNRRNRRRNRRRNNRRRJJRRJJRRR",
+  "b02": "RNRRRNNRRJJRRRNRRJNRRRJJJRRRRRRRRNNRRRJJRRJRRRRNNRRRRRNNRRRJJRRRJNNRRRJJJRRRRRRNNNRRRNNRJ",
+  "b03": "NRRRRJJNRRNRRRJRRRRJJRRRRNRRRRRRRJJNRRRRRRNRRRRRRJJRRJRRNRRRNRRRRRRRNNNRRJRRRJJRRRRRNRRNN",
+  "b04": "RRJJJRRJRRRRNNRRNNRRRJRRRRNNRRJJRRRRRNRRNNRRRJJRRRRJJNRRRRRNRNNRRJJRRRRRNNNRRRRJRRJJRRJJR",
+  "b05": "JJRRRRRRJNRNRRRJJRJRRRNRRRJJNRRNRRRRNRNNRRRRJNNRRRNNNRRRJRRRRJJRRRRJJJCCCCCRRNRRRRNNRRRRR",
+  "b06": "RRRRRRRRNRRRRRRNRRRNNNRRRJRRRNNRJRRRRRRRJJRJNRRRRRRRRRRRRJJRRRRJRRRRRRRRRRJJJRNRRRRRRRRRR",
+  "c01": "BBBBBRRBBBBBRRCCCCCRRBBBBBRRBBBBBRRBBBBBRRBBBBBRRBBBBBRRRBBBBRRBBBBBRRBBBBBRRBBBBBRRBBBBB"
+ },
+ "alertes": [
+  {
+   "niv": "attention",
+   "agent": "a11",
+   "iso": "2027-04-18",
+   "txt": "48 h dans la semaine civile (repère de 44 h hors heures supplémentaires)"
+  }
+ ],
+ "trous": [],
+ "surplus": [],
+ "voeux": [
+  {
+   "agent": "a01",
+   "idx": 0,
+   "v": {
+    "k": "conge",
+    "du": "2027-02-08",
+    "au": "2027-02-14",
+    "p": 3,
+    "note": "Congés posés"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "a01",
+   "idx": 1,
+   "v": {
+    "k": "serie",
+    "v": "groupee",
+    "p": 1,
+    "note": "Gardes groupées"
+   },
+   "rate": [],
+   "tot": 30,
+   "part": 0.8333333333333334
+  },
+  {
+   "agent": "a02",
+   "idx": 0,
+   "v": {
+    "note": "Repos",
+    "k": "repos",
+    "p": 2,
+    "sem": [
+     4
+    ],
+    "alt": "impaire",
+    "du": "2027-01-01",
+    "au": "2027-12-31",
+    "an": 1
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "a02",
+   "idx": 1,
+   "v": {
+    "k": "repos",
+    "du": "2027-03-19",
+    "au": "2027-03-21",
+    "p": 2,
+    "note": "Week-end du 20 mars libre"
+   },
+   "rate": [],
+   "tot": 3,
+   "part": 1
+  },
+  {
+   "agent": "a02",
+   "idx": 2,
+   "v": {
+    "k": "travail",
+    "du": "2027-03-28",
+    "au": "2027-03-29",
+    "p": 1,
+    "note": "Volontaire à Pâques"
+   },
+   "rate": [],
+   "tot": 2,
+   "part": 1
+  },
+  {
+   "agent": "a03",
+   "idx": 0,
+   "v": {
+    "k": "conge",
+    "du": "2027-04-05",
+    "au": "2027-04-11",
+    "p": 3,
+    "note": "Congés de printemps"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "a05",
+   "idx": 0,
+   "v": {
+    "k": "jour",
+    "du": "2027-02-01",
+    "au": "2027-02-28",
+    "p": 2,
+    "note": "Postes de jour en février"
+   },
+   "rate": [],
+   "tot": 28,
+   "part": 1
+  },
+  {
+   "agent": "a06",
+   "idx": 0,
+   "v": {
+    "k": "conge",
+    "du": "2027-02-22",
+    "au": "2027-02-28",
+    "p": 3,
+    "note": "Congés posés"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "a07",
+   "idx": 0,
+   "v": {
+    "k": "repos",
+    "du": "2027-02-01",
+    "au": "2027-04-30",
+    "sem": [
+     0
+    ],
+    "p": 1,
+    "note": "Lundis libres"
+   },
+   "rate": [],
+   "tot": 13,
+   "part": 1
+  },
+  {
+   "agent": "a07",
+   "idx": 1,
+   "v": {
+    "k": "conge",
+    "du": "2027-04-12",
+    "au": "2027-04-18",
+    "p": 3,
+    "note": "Congés posés"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "a08",
+   "idx": 0,
+   "v": {
+    "note": "Jeudi libre",
+    "k": "repos",
+    "du": "2027-01-01",
+    "au": "2027-12-31",
+    "sem": [
+     3
+    ],
+    "p": 1,
+    "an": 1
+   },
+   "rate": [],
+   "tot": 13,
+   "part": 1
+  },
+  {
+   "agent": "a08",
+   "idx": 1,
+   "v": {
+    "k": "absence",
+    "du": "2027-03-11",
+    "au": "2027-03-12",
+    "p": 3,
+    "note": "Formation"
+   },
+   "rate": [],
+   "tot": 2,
+   "part": 1
+  },
+  {
+   "agent": "a08",
+   "idx": 2,
+   "v": {
+    "k": "repos",
+    "du": "2027-03-07",
+    "au": "2027-03-07",
+    "p": 2,
+    "note": "Dimanche 7 mars libre"
+   },
+   "rate": [],
+   "tot": 1,
+   "part": 1
+  },
+  {
+   "agent": "a09",
+   "idx": 0,
+   "v": {
+    "k": "conge",
+    "du": "2027-03-01",
+    "au": "2027-03-07",
+    "p": 3,
+    "note": "Congés posés"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "a09",
+   "idx": 1,
+   "v": {
+    "k": "nuit",
+    "du": "2027-04-01",
+    "au": "2027-04-30",
+    "p": 1,
+    "note": "Nuits préférées en avril"
+   },
+   "rate": [],
+   "tot": 30,
+   "part": 1
+  },
+  {
+   "agent": "a10",
+   "idx": 0,
+   "v": {
+    "k": "repos",
+    "du": "2027-04-10",
+    "au": "2027-04-11",
+    "p": 2,
+    "note": "Week-end libre"
+   },
+   "rate": [],
+   "tot": 2,
+   "part": 1
+  },
+  {
+   "agent": "a10",
+   "idx": 1,
+   "v": {
+    "k": "conge",
+    "du": "2027-02-15",
+    "au": "2027-02-21",
+    "p": 3,
+    "note": "Congés, 2e semaine de vacances"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "a11",
+   "idx": 0,
+   "v": {
+    "note": "Pas de nuit",
+    "k": "jour",
+    "du": "2027-01-01",
+    "au": "2027-12-31",
+    "alt": "paire",
+    "p": 3,
+    "an": 1
+   },
+   "rate": [],
+   "tot": 42,
+   "part": 1
+  },
+  {
+   "agent": "a11",
+   "idx": 1,
+   "v": {
+    "note": "Mercredi libre",
+    "k": "repos",
+    "du": "2027-01-01",
+    "au": "2027-12-31",
+    "sem": [
+     2
+    ],
+    "alt": "paire",
+    "p": 2,
+    "an": 1
+   },
+   "rate": [],
+   "tot": 6,
+   "part": 1
+  },
+  {
+   "agent": "a11",
+   "idx": 2,
+   "v": {
+    "k": "repos",
+    "du": "2027-03-27",
+    "au": "2027-03-29",
+    "p": 2,
+    "note": "Pâques libre"
+   },
+   "rate": [],
+   "tot": 3,
+   "part": 1
+  },
+  {
+   "agent": "a12",
+   "idx": 0,
+   "v": {
+    "k": "repos",
+    "du": "2027-03-27",
+    "au": "2027-03-29",
+    "p": 2,
+    "note": "Pâques libre"
+   },
+   "rate": [],
+   "tot": 3,
+   "part": 1
+  },
+  {
+   "agent": "a12",
+   "idx": 1,
+   "v": {
+    "k": "conge",
+    "du": "2027-03-15",
+    "au": "2027-03-21",
+    "p": 3,
+    "note": "Congés posés"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "b01",
+   "idx": 0,
+   "v": {
+    "k": "conge",
+    "du": "2027-02-15",
+    "au": "2027-02-21",
+    "p": 3,
+    "note": "Congés posés"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "b03",
+   "idx": 0,
+   "v": {
+    "k": "repos",
+    "du": "2027-03-13",
+    "au": "2027-03-13",
+    "p": 2,
+    "note": "Samedi 13 mars libre"
+   },
+   "rate": [],
+   "tot": 1,
+   "part": 1
+  },
+  {
+   "agent": "b04",
+   "idx": 0,
+   "v": {
+    "note": "Repos",
+    "k": "repos",
+    "p": 3,
+    "sem": [
+     1
+    ],
+    "du": "2027-01-01",
+    "au": "2027-12-31",
+    "an": 1
+   },
+   "rate": [],
+   "tot": 13,
+   "part": 1
+  },
+  {
+   "agent": "b05",
+   "idx": 0,
+   "v": {
+    "k": "conge",
+    "du": "2027-04-12",
+    "au": "2027-04-18",
+    "p": 3,
+    "note": "Congés posés"
+   },
+   "rate": [],
+   "tot": 7,
+   "part": 1
+  },
+  {
+   "agent": "c01",
+   "idx": 0,
+   "v": {
+    "k": "conge",
+    "du": "2027-02-15",
+    "au": "2027-02-19",
+    "p": 3,
+    "note": "Congés posés"
+   },
+   "rate": [],
+   "tot": 5,
+   "part": 1
+  }
+ ],
+ "compteurs": {
+  "a01": {
+   "cible": 409.37719298245617,
+   "part": {
+    "ven": 4.164720411658703,
+    "sam": 4.817412219452578,
+    "dim": 3.817412219452578,
+    "fer": 0,
+    "nuit": 14.880790599894887
+   },
+   "h": 360,
+   "ven": 5,
+   "sam": 5,
+   "dim": 4,
+   "nuit": 15,
+   "fer": 0,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "a02": {
+   "cible": 444.0701754385965,
+   "part": {
+    "ven": 5.687154344850117,
+    "sam": 4.310413254999406,
+    "dim": 5.310413254999406,
+    "fer": 0.8476674521640993,
+    "nuit": 15.650349125309706
+   },
+   "h": 408,
+   "ven": 4,
+   "sam": 4,
+   "dim": 4,
+   "nuit": 16,
+   "fer": 1,
+   "Chs": 0,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 0
+  },
+  "a03": {
+   "cible": 327.50175438596494,
+   "part": {
+    "ven": 3.9317763293269614,
+    "sam": 3.6539297755620623,
+    "dim": 3.6539297755620623,
+    "fer": 0,
+    "nuit": 11.704632479915912
+   },
+   "h": 288,
+   "ven": 5,
+   "sam": 3,
+   "dim": 4,
+   "nuit": 12,
+   "fer": 0,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "a04": {
+   "cible": 414.3157894736842,
+   "part": {
+    "ven": 4.239089641592145,
+    "sam": 3.8875916336151226,
+    "dim": 3.8875916336151226,
+    "fer": 0.7908705179483,
+    "nuit": 34.526315789473685
+   },
+   "h": 384,
+   "ven": 4,
+   "sam": 4,
+   "dim": 4,
+   "nuit": 32,
+   "fer": 1,
+   "Chs": 0,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 0
+  },
+  "a05": {
+   "cible": 444.0701754385965,
+   "part": {
+    "ven": 5.687154344850117,
+    "sam": 5.310413254999406,
+    "dim": 5.310413254999406,
+    "fer": 0.8476674521640993,
+    "nuit": 18.650349125309706
+   },
+   "h": 408,
+   "ven": 6,
+   "sam": 5,
+   "dim": 5,
+   "nuit": 19,
+   "fer": 0,
+   "Chs": 0,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 0
+  },
+  "a06": {
+   "cible": 409.37719298245617,
+   "part": {
+    "ven": 4.164720411658703,
+    "sam": 3.817412219452578,
+    "dim": 3.817412219452578,
+    "fer": 0,
+    "nuit": 0
+   },
+   "h": 372,
+   "ven": 4,
+   "sam": 4,
+   "dim": 4,
+   "nuit": 0,
+   "fer": 0,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "a07": {
+   "cible": 327.50175438596494,
+   "part": {
+    "ven": 3.9317763293269614,
+    "sam": 3.6539297755620623,
+    "dim": 3.6539297755620623,
+    "fer": 0.6251547459710233,
+    "nuit": 11.704632479915912
+   },
+   "h": 288,
+   "ven": 4,
+   "sam": 4,
+   "dim": 3,
+   "nuit": 12,
+   "fer": 0,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "a08": {
+   "cible": 430.1929824561403,
+   "part": {
+    "ven": 3.478180771573551,
+    "sam": 5.113212840780674,
+    "dim": 3.1132128407806743,
+    "fer": 0,
+    "nuit": 15.942525715143777
+   },
+   "h": 396,
+   "ven": 3,
+   "sam": 6,
+   "dim": 3,
+   "nuit": 16,
+   "fer": 0,
+   "Chs": 0,
+   "B": 0,
+   "A": 2,
+   "T": 0,
+   "C": 0
+  },
+  "a09": {
+   "cible": 409.37719298245617,
+   "part": {
+    "ven": 5.164720411658703,
+    "sam": 3.817412219452578,
+    "dim": 4.817412219452578,
+    "fer": 0.7814434324637791,
+    "nuit": 14.880790599894887
+   },
+   "h": 372,
+   "ven": 5,
+   "sam": 3,
+   "dim": 5,
+   "nuit": 15,
+   "fer": 1,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "a10": {
+   "cible": 409.37719298245617,
+   "part": {
+    "ven": 4.164720411658703,
+    "sam": 4.817412219452578,
+    "dim": 3.817412219452578,
+    "fer": 0.7814434324637791,
+    "nuit": 15.880790599894887
+   },
+   "h": 372,
+   "ven": 5,
+   "sam": 4,
+   "dim": 4,
+   "nuit": 16,
+   "fer": 1,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "a11": {
+   "cible": 444.0701754385965,
+   "part": {
+    "ven": 5.687154344850117,
+    "sam": 3.310413254999406,
+    "dim": 5.310413254999406,
+    "fer": 0,
+    "nuit": 16.650349125309706
+   },
+   "h": 408,
+   "ven": 5,
+   "sam": 3,
+   "dim": 5,
+   "nuit": 17,
+   "fer": 0,
+   "Chs": 0,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 0
+  },
+  "a12": {
+   "cible": 245.62631578947367,
+   "part": {
+    "ven": 1.6988322469952206,
+    "sam": 1.4904473316715463,
+    "dim": 1.4904473316715463,
+    "fer": 0.46886605947826737,
+    "nuit": 7.528474359936929
+   },
+   "h": 216,
+   "ven": 2,
+   "sam": 3,
+   "dim": 3,
+   "nuit": 8,
+   "fer": 0,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "b01": {
+   "cible": 409.37719298245617,
+   "part": {
+    "ven": 4.801549463647199,
+    "sam": 4.449940405244338,
+    "dim": 4.449940405244338,
+    "fer": 0.5274135876042908,
+    "nuit": 15.920738974970202
+   },
+   "h": 384,
+   "ven": 5,
+   "sam": 4,
+   "dim": 4,
+   "nuit": 16,
+   "fer": 0,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "b02": {
+   "cible": 444.0701754385965,
+   "part": {
+    "ven": 5.293206197854588,
+    "sam": 3.911799761620977,
+    "dim": 3.911799761620977,
+    "fer": 0,
+    "nuit": 17.69368295589988
+   },
+   "h": 408,
+   "ven": 5,
+   "sam": 4,
+   "dim": 4,
+   "nuit": 18,
+   "fer": 0,
+   "Chs": 0,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 0
+  },
+  "b03": {
+   "cible": 355.2561403508772,
+   "part": {
+    "ven": 4.034564958283672,
+    "sam": 3.7294398092967826,
+    "dim": 3.7294398092967826,
+    "fer": 0.4576877234803338,
+    "nuit": 14.154946364719908
+   },
+   "h": 324,
+   "ven": 4,
+   "sam": 4,
+   "dim": 4,
+   "nuit": 14,
+   "fer": 1,
+   "Chs": 0,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 0
+  },
+  "b04": {
+   "cible": 444.0701754385965,
+   "part": {
+    "ven": 4.293206197854588,
+    "sam": 4.911799761620977,
+    "dim": 4.911799761620977,
+    "fer": 0.5721096543504172,
+    "nuit": 16.69368295589988
+   },
+   "h": 408,
+   "ven": 4,
+   "sam": 5,
+   "dim": 5,
+   "nuit": 16,
+   "fer": 0,
+   "Chs": 0,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 0
+  },
+  "b05": {
+   "cible": 409.37719298245617,
+   "part": {
+    "ven": 4.801549463647199,
+    "sam": 4.449940405244338,
+    "dim": 4.449940405244338,
+    "fer": 0.5274135876042908,
+    "nuit": 15.920738974970202
+   },
+   "h": 372,
+   "ven": 5,
+   "sam": 4,
+   "dim": 4,
+   "nuit": 16,
+   "fer": 1,
+   "Chs": 5,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  },
+  "b06": {
+   "cible": 266.4421052631579,
+   "part": {
+    "ven": 2.775923718712753,
+    "sam": 2.5470798569725863,
+    "dim": 2.5470798569725863,
+    "fer": 0.34326579261025025,
+    "nuit": 8.616209773539929
+   },
+   "h": 240,
+   "ven": 3,
+   "sam": 3,
+   "dim": 3,
+   "nuit": 9,
+   "fer": 0,
+   "Chs": 0,
+   "B": 0,
+   "A": 0,
+   "T": 0,
+   "C": 0
+  },
+  "c01": {
+   "h": 0,
+   "cible": 0,
+   "ven": 0,
+   "sam": 0,
+   "dim": 0,
+   "nuit": 0,
+   "fer": 0,
+   "Chs": 5,
+   "B": 59,
+   "A": 0,
+   "T": 0,
+   "C": 5
+  }
+ }
+}

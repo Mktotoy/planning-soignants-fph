@@ -1,0 +1,19 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install openpyxl
+      - run: node --test tests/*.test.js
+      - run: |
+          python outils/excel.py lire exemples/excel/01-equipe.xlsx exemples/excel/02-desiderata.xlsx entree.json
+          node outils/calculer.js entree.json resultat.json
+          python outils/excel.py ecrire entree.json resultat.json planning.xlsx
