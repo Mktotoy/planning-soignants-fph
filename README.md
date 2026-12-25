@@ -124,6 +124,16 @@ Le script crée des brouillons `.eml`, un par personne, avec ses postes. Il n'en
 
 Le tableau de service officiel reste celui de l'établissement. Avant de commencer : [`docs/06-donnees-personnelles.md`](docs/06-donnees-personnelles.md) et [`docs/droit/`](docs/droit/README.md).
 
+### À quoi sert le temps gagné
+
+Notre mea culpa d'abord : ce kit a des défauts, nous en avons listé une partie, et vous en trouverez d'autres. Dites-le-nous, nous corrigerons.
+
+L'IA vous aide à faire le travail pénible : lire quarante messages, compter des heures, recommencer une grille pour la cinquième fois. Elle ne fait pas le vôtre.
+
+**Aux cadres responsables des plannings : ce temps n'est pas libéré pour rien.** Ce n'est pas une marge à remplir avec d'autres tableaux, ni un argument pour supprimer un poste de cadre. C'est du temps à passer avec les humains : écouter une équipe fatiguée, expliquer un refus de vive voix, accueillir une nouvelle collègue, être présent dans le service.
+
+Si l'outil vous fait gagner deux heures et que personne dans l'équipe ne vous voit davantage, il a raté son but.
+
 ## Contribuer
 
 Les retours de terrain valent autant que le code : un protocole local, un roulement, un mail qui marche. Voir `CONTRIBUTING.md`.
@@ -247,6 +257,16 @@ Read this before any real use. We would rather you gave up on the tool than trus
 **Do not use this kit** to impose a schedule without discussion, to justify a refusal with "the computer decided", or with an AI your hospital has not approved.
 
 The hospital's official roster remains the reference.
+
+### What the time saved is for
+
+First, our own admission: this kit has flaws. We have listed some of them, and you will find others. Tell us, and we will fix them.
+
+AI helps you with the tedious work: reading forty messages, counting hours, redoing a grid for the fifth time. It does not do your job.
+
+**To the managers in charge of schedules: this time is not freed up for nothing.** It is not spare capacity to fill with more spreadsheets, nor an argument for cutting a manager's post. It is time to spend with people: listening to a tired team, explaining a refusal in person, welcoming a new colleague, being present on the ward.
+
+If the tool saves you two hours and nobody on the team sees more of you, it has missed its purpose.
 
 ## Contributing
 

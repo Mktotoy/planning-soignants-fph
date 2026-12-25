@@ -23,3 +23,7 @@
 - Les mêmes personnes acceptent toujours.
 - Le planning change plus d'une fois par semaine après sa version définitive.
 - Un poste reste vide au même endroit chaque mois. C'est un sujet d'effectif, pas de planning.
+
+**Et le temps gagné ?**
+
+Il est pour les gens. Bloquez-le dans votre agenda avant qu'une réunion ne le prenne : un passage dans le service, un entretien reporté, un refus expliqué de vive voix.
