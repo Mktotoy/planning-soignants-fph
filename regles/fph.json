@@ -1,27 +1,121 @@
 {
   "version": "2026-12-25",
-  "avertissement": "Synthèse de travail, sans valeur juridique. Le protocole local et les textes en vigueur priment.",
+  "avertissement": "Synthèse de travail, sans valeur juridique. Le protocole local et les textes en vigueur priment. Les documents de la DGOS n'ont pas la force d'un décret.",
   "bloquantes": [
-    {"id": "repos_quotidien", "min_heures": 12, "derogation": "11 h par accord collectif", "source": "Décrets 2002-9 et 2021-1544"},
-    {"id": "duree_7_jours", "max_heures": 48, "fenetre": "7 jours glissants, heures supplémentaires comprises", "source": "Décret 2002-9"},
-    {"id": "amplitude_poste", "max_heures": 12, "condition": "Dérogation du chef d'établissement après avis du CSE. Sans dérogation : 9 h de jour, 10 h de nuit", "source": "Décret 2002-9, art. 7"},
-    {"id": "repos_quinzaine", "min_jours": 4, "condition": "Dont 2 consécutifs, comprenant un dimanche", "source": "Décret 2002-9, art. 6"},
-    {"id": "repos_hebdomadaire", "min_heures": 36, "condition": "Consécutives", "source": "Décret 2002-9", "dans_le_moteur": "Couvert indirectement par la règle de quinzaine, pas contrôlé séparément semaine par semaine"}
+    {
+      "id": "repos_quotidien",
+      "min_heures": 12,
+      "derogation": "11 h par accord collectif",
+      "source": "Décrets 2002-9 et 2021-1544"
+    },
+    {
+      "id": "planifie_7_jours",
+      "max_heures": 44,
+      "fenetre": "7 jours glissants, hors heures supplémentaires",
+      "consequence": "3 postes de 12 h au maximum par 7 jours glissants",
+      "source": "Décret 2002-9, lu par le guide DGOS de mars 2016, p. 8"
+    },
+    {
+      "id": "plafond_7_jours",
+      "max_heures": 48,
+      "fenetre": "7 jours glissants, heures supplémentaires comprises",
+      "source": "Décret 2002-9, art. 6"
+    },
+    {
+      "id": "trois_postes_de_suite",
+      "max_postes": 3,
+      "condition": "Postes de 12 h",
+      "source": "Instruction DGOS/RH3/2015/3 du 7 janvier 2015"
+    },
+    {
+      "id": "amplitude_poste",
+      "max_heures": 12,
+      "condition": "Dérogation du chef d'établissement après avis du CSE. Sans dérogation : 9 h de jour, 10 h de nuit",
+      "source": "Décret 2002-9, art. 7"
+    },
+    {
+      "id": "repos_quinzaine",
+      "min_jours": 4,
+      "condition": "Dont 2 consécutifs, comprenant un dimanche. La quinzaine est calendaire, pas glissante (CAA Toulouse, 2 juillet 2024, n° 22TL21490). Les 2 jours sont des jours pleins (CAA Lyon, 9 octobre 2018, n° 17LY01546)",
+      "source": "Décret 2002-9, art. 6"
+    },
+    {
+      "id": "repos_hebdomadaire",
+      "min_heures": 36,
+      "condition": "Consécutives",
+      "source": "Décret 2002-9",
+      "dans_le_moteur": "Couvert indirectement par la règle de quinzaine, pas contrôlé séparément semaine par semaine"
+    }
   ],
   "alertes": [
-    {"id": "semaine_civile", "max_heures": 44, "condition": "Hors heures supplémentaires. 39 h en moyenne si cycle irrégulier", "source": "Décret 2002-9"}
+    {
+      "id": "moyenne_cycle_irregulier",
+      "max_heures": 39,
+      "dans_le_moteur": "Non contrôlé",
+      "source": "Décret 2002-9"
+    }
   ],
-  "affichage": {"tableau_jours_avant": 15, "modification_heures_avant": 48, "exception": "Urgence"},
-  "duree_annuelle_heures": {"repos_fixe": 1607, "repos_variable": 1582, "nuit_exclusive": 1476},
+  "affichage": {
+    "tableau_jours_avant": 15,
+    "modification_heures_avant": 48,
+    "exception": "Urgence"
+  },
+  "duree_annuelle_heures": {
+    "repos_fixe": 1607,
+    "repos_variable": 1582,
+    "nuit_exclusive": 1476
+  },
   "forfait_cadres_jours": 208,
-  "conges_annuels": {"formule": "5 x jours travaillés par semaine", "hors_saison": [{"jours_pris": "3 à 5", "bonus": 1}, {"jours_pris": "6 et plus", "bonus": 2}], "fractionnement": "1 jour si 3 périodes d'au moins 5 jours", "absence_max_jours_calendaires": 31},
+  "conges_annuels": {
+    "formule": "5 x jours travaillés par semaine",
+    "hors_saison": [
+      {
+        "jours_pris": "3 à 5",
+        "bonus": 1
+      },
+      {
+        "jours_pris": "6 et plus",
+        "bonus": 2
+      }
+    ],
+    "fractionnement": "1 jour si 3 périodes d'au moins 5 jours",
+    "absence_max_jours_calendaires": 31
+  },
   "choix_du_service": [
-    {"id": "postes_consecutifs", "valeur": 3, "note": "Aucune base légale propre, confort et sécurité"},
-    {"id": "schema_week_end", "valeurs": ["VD", "SD", "VSD", "libre"], "note": "Usage de service, à écrire dans la charte"}
+    {
+      "id": "schema_week_end",
+      "valeurs": [
+        "VD",
+        "SD",
+        "VSD",
+        "libre"
+      ],
+      "note": "Usage de service, à écrire dans la charte"
+    }
   ],
   "sources": [
     "https://www.justice.fr/fiche/duree-travail-fonction-publique-hospitaliere-fph",
     "https://www.macsf.fr/exercice-hospitalier-et-salarie/exercer-a-l-hopital/temps-de-travail-et-periodes-de-repos-dans-la-fonction-publique-hospitaliere",
     "https://jobpublic.fr/blog/conges-et-rtt-dans-la-fonction-publique-hospitaliere"
+  ],
+  "recommandations": [
+    {
+      "id": "deux_postes_de_suite",
+      "texte": "Viser 2 postes de 12 h d'affilée, puis 2 repos",
+      "moteur": "deux",
+      "source": "Guide DGOS 2016, p. 11"
+    },
+    {
+      "id": "blocs_jour_nuit",
+      "texte": "Alterner jour et nuit seulement par périodes d'au moins 15 jours",
+      "moteur": "blocs, en partie",
+      "source": "Guide DGOS 2016, p. 11"
+    },
+    {
+      "id": "repos_respectes",
+      "texte": "Ne pas remplacer avec un agent en repos, même volontaire",
+      "moteur": "Rappel dans « Qui peut ? »",
+      "source": "Guide DGOS 2016, p. 11, et INRS QR 192"
+    }
   ]
 }

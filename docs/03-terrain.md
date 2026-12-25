@@ -6,7 +6,7 @@
 | Le planning prend un temps considérable | Lecture des textes et placement automatisés, décision gardée par le cadre |
 | L'équité est contestée | Part de chacun au prorata du temps dû et des compteurs passés, affichée |
 | Les arrangements se font à deux | Demandes au même endroit, avec une priorité explicite |
-| Les changements arrivent tard | Liste des agents disponibles sans enfreindre une règle bloquante |
+| Les changements arrivent tard | Liste des agents possibles, d'abord sans heures supplémentaires, avec rappel des autres solutions |
 | Trois postes de suite épuisent, les postes isolés agacent | Le moteur pénalise les deux |
 | Les besoins familiaux reviennent chaque mois | Besoins à l'année, saisis une fois |
 | Trop de besoins impératifs | Limite à fixer dans la charte, trous rendus visibles |

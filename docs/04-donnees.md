@@ -6,7 +6,7 @@ Tout tient dans un fichier `entree.json`. Un exemple complet se trouve dans `exe
 {
   "debut": "2027-02-01", "fin": "2027-04-30",
   "postes": { "J": { "deb": 7, "amp": 12, "eff": 12 }, "N": { "deb": 19, "amp": 12, "eff": 12 } },
-  "regles": { "repos": 12, "max7": 48, "max44": 44, "consec": 3 },
+  "regles": { "repos": 12, "max7": 44, "sup7": 48, "max44": 44, "consec": 3 },
   "equipes": [{ "id": "sf", "nom": "Sages-femmes", "we": "VD", "besoins": { "J": [2,2,2,2,2,2,2], "N": [2,2,2,2,2,2,2] } }],
   "agents": [{ "id": "a02", "code": "SF-02", "equipe": "sf", "regime": "variable", "quotite": 100, "poste": "mixte", "off": [], "cpt": { "ven": 1, "sam": 2, "dim": 1, "nuit": 7, "fer": 0 } }],
   "voeux": { "a02": [{ "k": "repos", "du": "2027-01-01", "au": "2027-12-31", "sem": [4], "alt": "impaire", "p": 2, "an": 1, "note": "Vendredi libre" }] },
@@ -14,6 +14,8 @@ Tout tient dans un fichier `entree.json`. Un exemple complet se trouve dans `exe
   "verrous": { "a02": { "2027-02-03": "J" } }
 }
 ```
+
+`max7` borne ce que le calcul planifie, `sup7` ce qu'on peut atteindre avec des heures supplémentaires. `deux` et `blocs` (vrai par défaut) activent deux recommandations : 2 postes d'affilée plutôt que 3, et jours et nuits regroupés.
 
 ## Une contrainte
 

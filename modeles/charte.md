@@ -18,8 +18,12 @@
 
 **8. Échanges.** Possibles jusqu'à [48 h] avant, entre personnes de même compétence, après validation du cadre.
 
-**9. Changements.** Le cadre prévient directement la personne, au moins 48 h avant sauf urgence. On cherche d'abord un volontaire.
+**9. Repos.** Pas de rappel sur repos, sauf volontariat déclaré à l'avance. Ordre suivi : [réorganisation, pool, échange, volontaires].
 
-**10. Transparence.** Les compteurs de tous sont visibles. Les demandes et leurs motifs ne le sont pas.
+**10. Rythme.** [2] postes de 12 h d'affilée visés, 3 au maximum. Retour possible à un autre horaire en [3 mois].
+
+**11. Changements.** Le cadre prévient directement la personne, au moins 48 h avant sauf urgence. On cherche d'abord un volontaire.
+
+**12. Transparence.** Les compteurs de tous sont visibles. Les demandes et leurs motifs ne le sont pas.
 
 Discutée le [date], applicable à partir du [date].

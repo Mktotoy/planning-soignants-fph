@@ -33,6 +33,10 @@
   /* Numéro de semaine ISO, pour les besoins une semaine sur deux */
   function semaine(n) { const j = n - dow(n) + 3, y = +toIso(j).slice(0, 4); return 1 + Math.floor((j - toN(y + '-01-01')) / 7); }
 
+  /* Réglages complétés : 44 h planifiées sur 7 jours glissants, 48 h seulement avec des heures supplémentaires
+     (guide DGOS de mars 2016, p. 8). Un ancien réglage à 48 h sans plafond séparé est ramené à 44 h. */
+  function normer(r) { const o = Object.assign({ repos: 12, max7: 44, sup7: 48, max44: 44, consec: 3, deux: true, blocs: true }, r); if (r && r.sup7 == null) { o.sup7 = 48; o.max7 = Math.min(44, r.max7 || 44); } return o; }
+
   /* Liste les jours (numéros) couverts par une contrainte dans [d0, d1] */
   function joursDe(c, d0, d1) {
     const out = [], a = Math.max(d0, toN(c.du)), b = Math.min(d1, toN(c.au || c.du));
@@ -41,7 +45,7 @@
   }
 
   function prepare(inp) {
-    const d0 = toN(inp.debut), d1 = toN(inp.fin), T = d1 - d0 + 1, L = H + T, R = inp.regles;
+    const d0 = toN(inp.debut), d1 = toN(inp.fin), T = d1 - d0 + 1, L = H + T, R = normer(inp.regles);
     const s0 = d0 - H, D = [];
     for (let i = 0; i < L; i++) { const n = s0 + i; D.push({ n, w: dow(n), f: !!ferie(n) }); }
     const sh = [null, inp.postes.J, inp.postes.N];
@@ -82,7 +86,7 @@
   /* Coût d'un agent. rep : tableau où empiler les écarts lisibles (mode contrôle). */
   function coutAgent(a, P, dur, rep) {
     const { L, D, sh, okNext, R } = P, x = a.x; let c = 0, d = 0, cons = 0, h = 0, h7 = 0;
-    let ven = 0, sam = 0, dim = 0, nuit = 0, fer = 0;
+    let ven = 0, sam = 0, dim = 0, nuit = 0, fer = 0, type = 0;
     const hs = [0, sh[1].eff, sh[2].eff];
     for (let i = 0; i < L; i++) {
       const s = x[i], p = i ? x[i - 1] : 0, neuf = i >= H;
@@ -91,7 +95,7 @@
         cons++;
         if (neuf) {
           if (p && !okNext[p][s]) { d += 1000; rep && rep.push(['bloquant', i, `Repos quotidien inférieur à ${R.repos} h après le poste de la veille`]); }
-          if (h7 > R.max7 + .01) { d += 600; rep && rep.push(['bloquant', i, `${h7} h sur 7 jours glissants (maximum ${R.max7} h)`]); }
+          if (h7 > R.max7 + .01) { d += 600; rep && rep.push(h7 > R.sup7 + .01 ? ['bloquant', i, `${h7} h sur 7 jours glissants (maximum absolu ${R.sup7} h)`] : ['attention', i, `${h7} h sur 7 jours glissants : possible seulement en heures supplémentaires (${R.max7} h planifiées au maximum)`]); }
           if (cons > R.consec) { d += 450; rep && rep.push(['bloquant', i, `${cons} postes consécutifs (maximum ${R.consec})`]); }
           h += hs[s];
           const w = D[i].w; if (w === 4) ven++; else if (w === 5) sam++; else if (w === 6) dim++;
@@ -101,13 +105,16 @@
           if (!p && !n) c += a.serie === 'groupee' ? 22 : a.serie === 'espacee' ? 0 : 5;
           else if (p && a.serie === 'espacee') c += 18;
           if (p && p !== s) c += 3;
+          if (R.deux && cons === 3) c += 14;          // recommandation : 2 postes d'affilée plutôt que 3
+          if (R.blocs && type && type !== s) c += 16; // recommandation : ne pas alterner sans cesse jour et nuit
         }
+        type = s;
       } else { cons = 0; if (neuf) { c += a.on[i]; if (p && i + 1 < L && x[i + 1] && a.serie !== 'espacee') c += 4; } }
       // semaine civile et quinzaine
       if (D[i].w === 6 && neuf) {
         if (i >= 6) {
           let hc = 0; for (let k = i - 6; k <= i; k++) hc += hs[x[k]];
-          if (hc > R.max44 + .01) { c += 26; rep && rep.push(['attention', i, `${hc} h dans la semaine civile (repère de ${R.max44} h hors heures supplémentaires)`]); }
+          if (hc > R.max44 + .01) { c += 26; rep && R.max7 > R.max44 && rep.push(['attention', i, `${hc} h dans la semaine civile (repère de ${R.max44} h hors heures supplémentaires)`]); }
         }
         if (i >= 13 && (Math.floor((D[i].n + 3) / 7) & 1)) {
           let r = 0, dimOk = 0;
@@ -164,7 +171,7 @@
       for (let i = 0; i < L; i++) { b[1][i] = besoinJour(eq, 1, D[i]); b[2][i] = besoinJour(eq, 2, D[i]); }
       const put = (a, i, s) => { const o = a.x[i]; if (o) { cov[o][i]--; if (!a.junior) sen[o][i]--; } a.x[i] = s; if (s) { cov[s][i]++; if (!a.junior) sen[s][i]++; } };
       ag.forEach(a => { for (let i = H; i < L; i++) { const s = a.x[i]; if (s) { cov[s][i]++; if (!a.junior) sen[s][i]++; } } });
-      const cj = i => { let c = 0; for (let s = 1; s < 3; s++) { const e = b[s][i] - cov[s][i]; c += e > 0 ? 320 * e : 190 * -e; if (cov[s][i] && !sen[s][i]) c += 45; } return c; };
+      const cj = i => { let c = 0; for (let s = 1; s < 3; s++) { const e = b[s][i] - cov[s][i]; c += e > 0 ? 600 * e : 190 * -e; if (cov[s][i] && !sen[s][i]) c += 45; } return c; };
       // départ : remplissage glouton
       for (let i = H; i < L; i++) for (let s = 1; s < 3; s++) while (cov[s][i] < b[s][i]) {
         let best = null, bc = 1e9;
@@ -173,7 +180,7 @@
       }
       const co = ag.map(a => coutAgent(a, P)); let cur = co.reduce((x, y) => x + y, 0); for (let i = H; i < L; i++) cur += cj(i);
       let mieux = cur, copie = ag.map(a => a.x.slice());
-      const N = total || Math.min(900000, Math.round(5200 * n * P.T / 10)), T0 = 160, T1 = 1.2;
+      const N = total || Math.min(1800000, Math.round(9000 * n * P.T / 10)), T0 = 160, T1 = 1.2;
       const buf = [], N20 = Math.floor(N / 20) || 1;
       for (let it = 0; it < N; it++) {
         const T = T0 * Math.pow(T1 / T0, it / N);
@@ -196,9 +203,15 @@
       if (cur > mieux) ag.forEach((a, k) => a.x.set(copie[k])); 
       // garantie : plutôt un poste à pourvoir qu'une règle bloquante enfreinte
       for (const a of ag) for (let h = coutAgent(a, P, true); h > 0;) {
-        let bi = -1, bh = h, bc = 1e12;
-        for (let i = H; i < L; i++) if (a.x[i] && !a.fixe[i]) { const o = a.x[i]; a.x[i] = 0; const hh = coutAgent(a, P, true), cc = coutAgent(a, P); a.x[i] = o; if (hh < h && cc < bc) { bi = i; bh = hh; bc = cc; } }
-        if (bi < 0) break; a.x[bi] = 0; h = bh;
+        let bi = -1, bh = 1e12, bc = 1e12;
+        for (let i = H; i < L; i++) if (a.x[i] && !a.fixe[i]) { const o = a.x[i]; a.x[i] = 0; const hh = coutAgent(a, P, true), cc = coutAgent(a, P); a.x[i] = o; if (hh < bh || (hh === bh && cc < bc)) { bi = i; bh = hh; bc = cc; } }
+        if (bi < 0) break; put(a, bi, 0); h = bh; // rien à retirer : seules des cases verrouillées sont en cause
+      }
+      // dernier passage : combler ce qui peut l'être sans enfreindre de règle ni de demande impérative
+      for (let i = H; i < L; i++) for (let s = 1; s < 3; s++) while (cov[s][i] < b[s][i]) {
+        let best = null, bc = 600;
+        for (const a of ag) if (!a.x[i] && !a.fixe[i]) { const d0 = coutAgent(a, P, true), c0 = coutAgent(a, P); a.x[i] = s; const ok = coutAgent(a, P, true) <= d0, c1 = coutAgent(a, P) - c0; a.x[i] = 0; if (ok && c1 < bc) { bc = c1; best = a; } }
+        if (!best) break; put(best, i, s);
       }
       ag.forEach(a => { res[a.id] = a; });
     });
@@ -258,8 +271,10 @@
     const P = prepare(Object.assign({}, inp, { verrous: {} })), i = toN(iso) - P.s0, s = poste === 'J' ? 1 : 2, eq = inp.equipes.find(e => e.id === equipe), out = [];
     const ag = P.agents.filter(a => a.equipe === equipe); for (const a of ag) { const gx = grille[a.id] || ''; for (let k = 0; k < P.T; k++) a.x[H + k] = gx[k] === 'J' ? 1 : gx[k] === 'N' ? 2 : 0; }
     cibles(ag, P, eq);
-    for (const a of ag) { const code = (grille[a.id] || '')[i - H]; if (a.x[i] || 'CTA'.includes(code)) continue; const d0 = coutAgent(a, P, true), c0 = coutAgent(a, P), h = a.last.h; a.x[i] = s; const ok = coutAgent(a, P, true) <= d0, c1 = coutAgent(a, P); a.x[i] = 0; if (ok && c1 - c0 < 800) out.push({ id: a.id, ecart: h - a.cible, cout: c1 - c0, voeu: a.off[i] > 0 || (s === 1 ? a.pj[i] : a.pn[i]) > 0 }); }
-    return out.sort((a, b) => a.cout - b.cout);
+    const plan7 = P.R.max7, essai = sup => { P.R.max7 = sup ? P.R.sup7 : plan7;
+    for (const a of ag) { if (out.some(o => o.id === a.id)) continue; const code = (grille[a.id] || '')[i - H]; if (a.x[i] || 'CTA'.includes(code)) continue; const d0 = coutAgent(a, P, true), c0 = coutAgent(a, P), h = a.last.h; a.x[i] = s; const ok = coutAgent(a, P, true) <= d0, c1 = coutAgent(a, P); a.x[i] = 0; if (ok && c1 - c0 < 800) out.push({ id: a.id, sup, ecart: h - a.cible, cout: c1 - c0, voeu: a.off[i] > 0 || (s === 1 ? a.pj[i] : a.pn[i]) > 0 }); } };
+    essai(false); essai(true); // d'abord sans heures supplémentaires, puis jusqu'au plafond absolu
+    return out.sort((a, b) => a.sup - b.sup || a.cout - b.cout);
   }
 
   /* Heures disponibles et heures à couvrir, mois par mois */
@@ -273,7 +288,7 @@
     return Object.values(mois);
   }
 
-  g.Moteur = { calcule, controle, candidats, capacite, joursDe, semaine, feries, ferie, toN, toIso, dow, ANNUEL };
+  g.Moteur = { calcule, controle, candidats, capacite, joursDe, normer, semaine, feries, ferie, toN, toIso, dow, ANNUEL };
   if (typeof module !== 'undefined' && module.exports) module.exports = g.Moteur;
   if (typeof WorkerGlobalScope !== 'undefined' && g instanceof WorkerGlobalScope)
     g.onmessage = e => { try { g.postMessage({ grille: calcule(e.data, p => g.postMessage({ p })) }); } catch (er) { g.postMessage({ err: String(er && er.message || er) }); } };

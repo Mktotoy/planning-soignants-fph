@@ -34,7 +34,11 @@ Quand l'outil a besoin d'une IA, il affiche un texte à copier dans l'assistant 
 
 ```
 app/                 L'outil, en deux fichiers lisibles, qui s'ouvre sans installation
-docs/                Cadrage, règles, difficultés de terrain, données, algorithme, RGPD
+docs/                Cadrage, règles, terrain, données, algorithme, RGPD
+docs/droit/          Notes de droit : textes, juges, 12 heures, rappel sur repos
+docs/syndicats/      Positions syndicales sourcées et datées, points communs
+docs/conseils/       Conseils pour le cadre, les soignants, les représentants
+.claude/skills/      Cinq compétences pour assistants IA
 regles/fph.json      Les règles dans un format que l'IA et le code peuvent lire
 prompts/             Sept prompts prêts à copier, et leur contrat BAML pour brancher une API
 modeles/mails/       Huit mails à variables
@@ -52,6 +56,14 @@ AGENTS.md            Consignes pour les assistants de code
 - **Ponctuel** : ce qui ne concerne que la période. Un mariage, une formation, une semaine de congés.
 
 Les deux se cumulent. Si quelqu'un se porte volontaire un jour habituellement libre, le volontariat l'emporte ce jour-là. Les demandes refusées au cours des douze derniers mois pèsent davantage dans le calcul suivant.
+
+## Droit et dialogue social
+
+Le kit sépare toujours trois choses : ce qui est **obligatoire**, ce qui est **recommandé** et ce qui **se choisit**. Chaque règle porte sa source et son niveau de solidité. Les positions syndicales sont attribuées, datées, et aucune n'est recommandée.
+
+- Une question de droit : [`docs/droit/`](docs/droit/README.md)
+- Une réunion à préparer : [`docs/syndicats/`](docs/syndicats/README.md) et [`modeles/charte.md`](modeles/charte.md)
+- La suite du projet : [`docs/07-ameliorations.md`](docs/07-ameliorations.md)
 
 ## De l'Excel au planning
 
@@ -125,6 +137,10 @@ When the tool needs an AI, it shows a text to copy into the assistant of your ch
 ```
 app/                 The tool, which opens without installation
 docs/                Scope, rules, field problems, data model, algorithm, GDPR
+docs/droit/          Labour law notes: texts, case law, 12-hour shifts, recalls
+docs/syndicats/      Union positions, sourced and dated, and common ground
+docs/conseils/       Advice for managers, staff and representatives
+.claude/skills/      Five skills for AI assistants
 regles/fph.json      The rules, readable by both AI and code
 prompts/             Seven prompts to copy, and their BAML contract to plug in an API
 modeles/mails/       Eight email templates with variables
@@ -142,6 +158,10 @@ AGENTS.md            Instructions for coding assistants
 - **One-off**: what only concerns this period, such as a wedding, a training day or a week of leave.
 
 Both add up. If someone volunteers on a day they usually have off, the volunteering wins for that day. Requests refused in the last twelve months weigh more in the next run.
+
+## Law and social dialogue
+
+The kit always separates what is **mandatory**, what is **recommended** and what is **a choice**. Every rule carries its source and how solid it is. Union positions are attributed and dated, and none is endorsed. See `docs/droit/` and `docs/syndicats/` (in French).
 
 ## From Excel to schedule
 

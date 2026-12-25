@@ -92,7 +92,7 @@
  },
  "regles": {
   "repos": 12,
-  "max7": 48,
+  "max7": 44, "sup7": 48,
   "max44": 44,
   "consec": 3
  },

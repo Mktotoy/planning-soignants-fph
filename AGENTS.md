@@ -19,6 +19,18 @@ Vous aidez une personne, souvent un cadre de santé sans compétence technique, 
 - Une règle juridique ajoutée porte sa source et sa date. En cas de doute, le dire.
 - Pas de serveur, de compte ou de dépendance ajoutés sans demande explicite.
 
+## Les compétences du projet
+
+Cinq modes d'emploi se trouvent dans `.claude/skills/`. Claude Code les charge seul. Avec un autre assistant, ouvrez le fichier `SKILL.md` qui correspond à la demande.
+
+| Compétence | Quand |
+|---|---|
+| `droit-temps-travail` | Est-ce permis ? Est-ce obligatoire ? |
+| `conseil-dialogue-social` | Préparer une réunion, une charte, une négociation |
+| `lire-desiderata` | Traduire des demandes en contraintes |
+| `construire-planning` | Calculer et comparer |
+| `relire-planning` | Vérifier un planning existant |
+
 ## Repères dans le code
 
 - `app/moteur.js` : `calcule`, `controle`, `candidats`, `capacite`. Fonctions pures, sans accès réseau.

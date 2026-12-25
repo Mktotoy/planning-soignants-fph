@@ -94,8 +94,8 @@ def classeur_equipe(e, agents, dst):
     P, R = e['postes'], e['regles']
     entete(w3, 1, ['Paramètre', 'Valeur', 'Commentaire'])
     for i, l in enumerate([['Début du poste de jour (h)', P['J']['deb'], 'Usage du service'], ['Début du poste de nuit (h)', P['N']['deb'], 'Usage du service'], ['Amplitude d\'un poste (h)', P['J']['amp'], '12 h maximum, par dérogation du chef d\'établissement (décret 2002-9, art. 7)'],
-                           ['Temps effectif d\'un poste (h)', P['J']['eff'], 'Selon le protocole local'], ['Repos quotidien minimal (h)', R['repos'], '12 h, 11 h possibles par accord collectif (décret 2021-1544)'], ['Maximum sur 7 jours glissants (h)', R['max7'], 'Heures supplémentaires comprises (décret 2002-9)'],
-                           ['Repère par semaine civile (h)', R['max44'], 'Hors heures supplémentaires, alerte non bloquante'], ['Postes consécutifs maximum', R['consec'], 'Choix du service, pas une règle légale']], 2): ligne(w3, i, l, (1, 3))
+                           ['Temps effectif d\'un poste (h)', P['J']['eff'], 'Selon le protocole local'], ['Repos quotidien minimal (h)', R['repos'], '12 h, 11 h possibles par accord collectif (décret 2021-1544)'], ['Planifié sur 7 jours glissants, maximum (h)', R['max7'], 'Hors heures supplémentaires. En 12 h : 3 postes (guide DGOS 2016, p. 8)'],
+                           ['Repère par semaine civile (h)', R['max44'], 'Hors heures supplémentaires'], ['Postes consécutifs maximum', R['consec'], '3 au plus en 12 h (instruction DGOS du 7 janvier 2015). Le ministère recommande de viser 2'], ['Plafond absolu sur 7 jours (h)', R.get('sup7', 48), 'Heures supplémentaires comprises (décret 2002-9)']], 2): ligne(w3, i, l, (1, 3))
     entete(w3, 11, ['Régime', 'Heures par an', 'Source'])
     s = 'https://www.justice.fr/fiche/duree-travail-fonction-publique-hospitaliere-fph'
     for i, l in enumerate([['Repos fixe', 1607, s], ['Repos variable', 1582, 'Au moins 10 dimanches ou fériés par an. ' + s], ['Nuit exclusive', 1476, s], ['Forfait jours', 1607, '208 jours par an en réalité. Valeur horaire indicative, non utilisée par le moteur']], 12): ligne(w3, i, l, (1, 3)); w3.cell(i, 2).number_format = '#,##0'
@@ -141,7 +141,7 @@ def stop(m): sys.exit('Erreur : ' + m)
 
 
 def lire(f_eq, f_vx, dst):
-    a, b = load_workbook(f_eq, data_only=True), load_workbook(f_vx, data_only=True); R = {i: r[1] for i, r in enumerate(a['Regles'].iter_rows(min_row=1, max_row=9, values_only=True), 1)}
+    a, b = load_workbook(f_eq, data_only=True), load_workbook(f_vx, data_only=True); R = {i: r[1] for i, r in enumerate(a['Regles'].iter_rows(min_row=1, max_row=10, values_only=True), 1)}
     eqs = {}
     for r in rangs(a['Besoins']):
         q = eqs.setdefault(r[0], {'id': f'e{len(eqs) + 1}', 'nom': r[0], 'we': inv(WE).get(r[1], 'libre'), 'besoins': {'J': [0] * 7, 'N': [0] * 7}}); q['besoins']['J' if r[2] == 'Jour' else 'N'] = [int(x or 0) for x in r[3:10]]
@@ -172,7 +172,7 @@ def lire(f_eq, f_vx, dst):
     for r in rangs(b['Textes']):
         if r[0] in ids: tx[ids[r[0]]] = {'annee': r[1] or '', 'periode': r[2] or ''}
     poste = lambda d: {'deb': d, 'amp': R[4], 'eff': R[5]}
-    e = {'debut': iso(b['Periode']['B2'].value), 'fin': iso(b['Periode']['B3'].value), 'equipes': list(eqs.values()), 'postes': {'J': poste(R[2]), 'N': poste(R[3])}, 'regles': {'repos': R[6], 'max7': R[7], 'max44': R[8], 'consec': R[9]}, 'agents': ag, 'voeux': vx, 'textes': tx, 'avant': {}, 'verrous': {}}
+    e = {'debut': iso(b['Periode']['B2'].value), 'fin': iso(b['Periode']['B3'].value), 'equipes': list(eqs.values()), 'postes': {'J': poste(R[2]), 'N': poste(R[3])}, 'regles': {'repos': R[6], 'max7': R[7], 'sup7': R[10] or 48, 'max44': R[8], 'consec': R[9], 'deux': True, 'blocs': True}, 'agents': ag, 'voeux': vx, 'textes': tx, 'avant': {}, 'verrous': {}}
     Path(dst).write_text(json.dumps(e, ensure_ascii=False, indent=1), encoding='utf-8'); print(f'{len(ag)} agents, {sum(map(len, vx.values()))} contraintes lues.')
 
 

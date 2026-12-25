@@ -17,4 +17,6 @@ Les variables s'écrivent `{{ainsi}}`. Le script `outils/mails.py` les remplit e
 - `correspondance.csv` : `code;prenom;email`. À ranger dans `prive/`. Une colonne ajoutée devient une variable, utile pour les mails 03, 06, 07 et 08.
 - `{{mes_postes}}` et `{{demandes_non_tenues}}` sont remplis depuis `entree.json` et `resultat.json`.
 
+Le mail 07 vient en dernier recours : renfort, pool et échange d'abord. L'INRS et le ministère déconseillent de solliciter une personne sur son repos, même volontaire. Utilisez le canal qu'elle a choisi. Voir `docs/droit/04-rappel-sur-repos.md`.
+
 Une variable oubliée arrête le script, pour éviter un mail à trous. Pour les mails 06 et 08, un appel vaut souvent mieux qu'un message : utilisez-les en confirmation.

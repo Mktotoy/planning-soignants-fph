@@ -8,8 +8,10 @@ Synthèse relue le 25 décembre 2026. Sans valeur juridique : vérifiez les text
 |---|---|---|
 | Poste | 9 h de jour, 10 h de nuit. Jusqu'à 12 h d'amplitude par dérogation, après avis du CSE | Saisie plafonnée à 12 h |
 | Repos quotidien | 12 h consécutives, 11 h possibles par accord collectif | Bloquant |
-| 7 jours | 48 h maximum, heures supplémentaires comprises | Bloquant, jours glissants |
-| Semaine | 44 h hors heures supplémentaires, 39 h en moyenne si le cycle est irrégulier | Alerte à 44 h, moyenne non contrôlée |
+| 7 jours, planifié | 44 h hors heures supplémentaires, soit 3 postes de 12 h | Le calcul ne dépasse jamais |
+| 7 jours, plafond | 48 h, heures supplémentaires comprises | Bloquant, jours glissants |
+| Suite de postes | 3 postes de 12 h au maximum, 2 recommandés | Bloquant à 4, évité à 3 |
+| Cycle irrégulier | 39 h en moyenne | Non contrôlé |
 | Repos hebdomadaire | 36 h consécutives | Couvert indirectement |
 | Quinzaine | 4 jours de repos, dont 2 consécutifs avec un dimanche | Bloquant |
 | Affichage | 15 jours avant, modification signalée 48 h avant sauf urgence | Rappel dans l'outil et les mails |
@@ -41,6 +43,10 @@ Nous n'avons trouvé aucun texte qui impose un schéma. C'est un usage de servic
 - **Samedi + dimanche** : une seule personne par ligne. Plus de week-ends entièrement libres, mais deux postes d'affilée.
 
 Comptez toujours séparément les vendredis, les samedis et les dimanches.
+
+## Pour aller plus loin
+
+Le détail, la jurisprudence et le niveau de solidité de chaque règle sont dans [`docs/droit/`](droit/README.md).
 
 ## Sources
 
